@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>JSON Form Validation</title>
+
+    <style>
+        body {
+
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 40px;
+
+        }
+
+        form {
+
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 8px;
+
+        }
+
+        input {
+
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+
+        }
+
+        span {
+
+            color: red;
+            font-size: 12px;
+
+        }
+
+        button {
+
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+
+        }
+
+        pre {
+
+            background: #222;
+            color: #0f0;
+            padding: 15px;
+            margin-top: 20px;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>User Registration</h2>
+
+    <form id="userForm">
+
+        <input type="text" id="name" placeholder="Enter Name">
+        <span id="nameError"></span>
+        <input type="email" id="email" placeholder="Enter Email">
+        <span id="emailError"></span>
+        <input type="number" id="age" placeholder="Enter Age">
+        <span id="ageError"></span>
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <pre id="output"></pre>
+
+    <script>
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const ageInput = document.getElementById("age");
+        const nameError = document.getElementById("nameError");
+        const emailError = document.getElementById("emailError");
+        const ageError = document.getElementById("ageError");
+
+        const output = document.getElementById("output");
+
+
+
+        nameInput.addEventListener("input",() =>{
+            if(nameInput.value.length<3){
+                nameError.textContent= "Name must be at least 3 characters long";
+            }else{
+                nameError.textContent= "";
+            }
+        });
+
+         emailInput.addEventListener("input", () => {
+                if (!emailInput.value.includes ("@")) {
+                    emailError.textContent = "Invalid email format";
+                } else {
+                    emailError.textContent = "";
+                }
+            });
+
+         ageInput.addEventListener("input", () => {
+                if (ageInput.value < 15) {
+                     ageError.textContent = "You must be over 15 years of age";
+                 } else {
+                     ageError.textContent = "";
+                }
+            });
+
+
+
+            document.getElementById("userForm").addEventListener("submit",(e) => {
+                e.preventDefault();
+
+                if(nameError.textContent || emailError.textContent|| ageError.textContent){
+                    alert("please fix erorrs before submitting");
+                    return;
+                }
+
+
+
+                const userData ={
+                    name:nameInput.value,
+                    email: emailInput.value,
+                    age: ageInput.value
+                };
+
+                output.textContent = JSON.stringify(userData,null,2);
+            });
+
+
+
+    </script>
+
+</body>
+
+</html>

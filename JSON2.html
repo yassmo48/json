@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>json- producniong and consuming</title>
+        <style>
+            body {
+
+font-family: Arial, sans-serif;
+
+background: #f2f4f7;
+
+}
+
+.container {
+
+width: 600px;
+
+margin: 60px auto;
+
+padding: 20px;
+
+background: crimson;
+
+border-radius: 8px;
+
+text-align: center;
+
+}
+
+button {
+
+padding: 10px 15px;
+
+background: #4CAF50;
+
+color: white;
+
+border: none;
+
+border-radius: 5px;
+
+cursor: pointer;
+
+}
+
+button:hover {
+
+background: #45a049;
+
+}
+
+.user {
+
+background: blue;
+
+margin: 10px;
+
+padding: 8px;
+
+border-radius: 5px;
+
+}
+        </style>
+
+    </head>
+    <body>
+        <div class="container">
+        
+            <h2>📋 User Directory</h2>
+        
+            <button onclick="loadUsers()">Load Users</button>
+        
+            <div id="output"></div>
+        
+        </div>
+
+        <script>
+            const userJSON = [
+                {"name": "ben","age":"12"},
+                { "name": "alice", "age": "15" },
+                { "name": "kirti", "age": "25" }
+            ];
+
+            function fetchUsers(){
+                return new Promise((resolve,reject)=>{
+                    setTimeout(() => {
+                        resolve(usersJSON);
+                        }, 2000);
+                    });
+                }
+            
+                async function loadUsers(){
+                    const output = document.getElementById("output");
+                    output.innerHTML = "loading users...";
+
+
+                    try{
+                        const users = await fetchUsers();
+
+                        output.innerHTML="";
+                        users.forEach(user => {
+                            output.innerHTML += `
+                            <div class = "user">
+                                <strong>Name:<strong> ${user.name} <br>
+                                    <strong>Age:</strong> ${user.age}
+                                    </div>
+                                    `;
+                            
+
+                        });
+
+                        } catch (error) {
+
+                            output.innerHTML = "❌ Failed to load users";
+
+                        }
+
+                    }
+
+                        
+                    
+                
+            
+            
+
+            
+        </script>
+    </body>
+
+</html>
